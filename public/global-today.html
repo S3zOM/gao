@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Today — 2026 Global Youth Forum & Academic Olympiad</title>
+<meta name="description" content="Global Today team's presentation on AI to AGI to ASI for the 2026 Global Youth Forum & Academic Olympiad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cyan: #00d4ff;
+  --cyan-dim: rgba(0,212,255,0.15);
+  --cyan-glow: rgba(0,212,255,0.08);
+  --blue: #0066ff;
+  --navy: #060d1a;
+  --navy2: #091222;
+  --navy3: #0d1a2e;
+  --card: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.08);
+  --text: #e8eaf2;
+  --text-dim: #8892a4;
+  --text-muted: #4a5568;
+  --white: #ffffff;
+  --gradient: linear-gradient(135deg, #00d4ff 0%, #0066ff 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--navy);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.2}
+
+/* ——— NEURAL CANVAS ——— */
+#neural{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.35}
+
+/* ——— NAV ——— */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 2rem;
+  background:rgba(6,13,26,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--card-border);
+  display:flex;align-items:center;justify-content:space-between;height:64px;
+}
+.nav-logo{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;
+  background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:.02em;cursor:pointer;
+}
+.nav-links{display:flex;gap:0.25rem;align-items:center}
+.nav-links a{
+  color:var(--text-dim);text-decoration:none;font-size:.85rem;font-weight:500;
+  padding:.5rem .85rem;border-radius:8px;transition:all .2s;
+  letter-spacing:.02em;
+}
+.nav-links a:hover{color:var(--white);background:var(--card)}
+.nav-links a.active{color:var(--cyan)}
+.nav-cta{
+  background:var(--gradient);color:#000!important;border-radius:8px!important;
+  font-weight:600!important;padding:.5rem 1.1rem!important;
+}
+.nav-cta:hover{opacity:.85;background:var(--gradient)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* ——— SECTIONS ——— */
+section{position:relative;z-index:1;padding:100px 2rem 80px}
+.container{max-width:1100px;margin:0 auto}
+.section-label{
+  font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--cyan);font-weight:600;margin-bottom:.75rem;
+  font-family:'Space Grotesk',sans-serif;
+}
+.section-title{font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:1rem}
+.section-sub{font-size:1.05rem;color:var(--text-dim);max-width:640px;line-height:1.8}
+.divider{width:60px;height:3px;background:var(--gradient);border-radius:2px;margin:1.5rem 0}
+
+/* ——— HERO ——— */
+#home{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:64px;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--cyan);font-weight:600;margin-bottom:1.5rem;
+  background:var(--cyan-glow);border:1px solid rgba(0,212,255,0.2);
+  padding:.4rem 1rem;border-radius:20px;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-size:clamp(3rem,6vw,5rem);color:var(--white);margin-bottom:.5rem;line-height:1.05}
+.hero-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-subtitle{font-size:1rem;color:var(--cyan);letter-spacing:.06em;margin-bottom:1.5rem;font-weight:500}
+.hero-desc{font-size:1.1rem;color:var(--text-dim);max-width:480px;margin-bottom:2.5rem;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 2rem;border-radius:10px;font-weight:600;font-size:.95rem;
+  cursor:pointer;text-decoration:none;transition:all .25s;border:none;
+  font-family:'Space Grotesk',sans-serif;letter-spacing:.02em;
+}
+.btn-primary{background:var(--gradient);color:#000}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--cyan);border:1px solid rgba(0,212,255,0.4)}
+.btn-outline:hover{background:var(--cyan-dim);transform:translateY(-1px)}
+
+/* ——— AGI PROGRESSION VIZ ——— */
+.agi-viz{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:20px;padding:2rem;
+  backdrop-filter:blur(10px);
+}
+.agi-stages{display:flex;flex-direction:column;gap:0}
+.agi-stage{
+  display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 0;
+  border-bottom:1px solid var(--card-border);
+  cursor:pointer;transition:all .2s;border-radius:8px;
+}
+.agi-stage:last-child{border-bottom:none}
+.agi-stage:hover{background:rgba(0,212,255,0.04);padding-left:.75rem}
+.stage-icon{
+  width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;margin-top:.1rem;
+}
+.stage-ani{background:rgba(0,212,255,0.15);border:1px solid rgba(0,212,255,0.3)}
+.stage-agi{background:rgba(0,102,255,0.15);border:1px solid rgba(0,102,255,0.3)}
+.stage-asi{background:rgba(139,0,255,0.15);border:1px solid rgba(139,0,255,0.3)}
+.stage-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;color:var(--white)}
+.stage-short{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:.25rem}
+.stage-ani .stage-short{color:var(--cyan)}
+.stage-agi .stage-short{color:#0066ff}
+.stage-asi .stage-short{color:#8b00ff}
+.stage-desc{font-size:.82rem;color:var(--text-dim);line-height:1.6}
+.agi-arrow{
+  text-align:center;font-size:1.2rem;color:var(--text-muted);
+  animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.agi-progress-bar{
+  height:3px;background:rgba(255,255,255,0.06);border-radius:3px;margin:1.5rem 0 1rem;overflow:hidden
+}
+.agi-progress-fill{
+  height:100%;background:var(--gradient);border-radius:3px;
+  animation:progress 3s ease-in-out infinite alternate;
+}
+@keyframes progress{from{width:30%}to{width:85%}}
+.agi-label{font-size:.72rem;color:var(--text-muted);display:flex;justify-content:space-between}
+
+/* ——— CARDS ——— */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.card{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:16px;padding:1.75rem;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gradient);opacity:0;transition:opacity .3s;
+}
+.card:hover{border-color:rgba(0,212,255,0.25);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--cyan-dim);border:1px solid rgba(0,212,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.25rem;
+}
+.card h3{font-size:1.1rem;color:var(--white);margin-bottom:.6rem}
+.card p{font-size:.88rem;color:var(--text-dim);line-height:1.7}
+
+/* ——— TIMELINE ——— */
+.timeline{position:relative;padding-left:2rem;margin-top:3rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:linear-gradient(to bottom,var(--cyan),var(--blue),transparent);
+  border-radius:2px;
+}
+.timeline-item{position:relative;margin-bottom:2.5rem}
+.timeline-dot{
+  position:absolute;left:-2.5rem;top:.3rem;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--gradient);border:3px solid var(--navy);
+  box-shadow:0 0 12px rgba(0,212,255,0.5);
+}
+.timeline-year{font-size:.75rem;color:var(--cyan);font-weight:700;letter-spacing:.1em;margin-bottom:.3rem}
+.timeline-title{font-size:1.05rem;color:var(--white);font-weight:600;margin-bottom:.4rem}
+.timeline-desc{font-size:.88rem;color:var(--text-dim);line-height:1.7}
+
+/* ——— IMPACT TABS ——— */
+.impact-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.tab-btn{
+  padding:.55rem 1.1rem;border-radius:8px;border:1px solid var(--card-border);
+  background:transparent;color:var(--text-dim);font-size:.82rem;font-weight:500;
+  cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;
+}
+.tab-btn:hover{color:var(--text);border-color:rgba(0,212,255,0.3)}
+.tab-btn.active{background:var(--cyan-dim);color:var(--cyan);border-color:rgba(0,212,255,0.4)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.impact-detail{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:16px;padding:2rem;
+}
+.impact-detail h3{font-size:1.4rem;color:var(--white);margin-bottom:1rem}
+.impact-detail p{color:var(--text-dim);line-height:1.8;margin-bottom:1rem}
+.impact-points{list-style:none;margin-top:1rem}
+.impact-points li{
+  padding:.6rem 0;border-bottom:1px solid var(--card-border);
+  font-size:.9rem;color:var(--text-dim);display:flex;gap:.75rem;align-items:flex-start;
+}
+.impact-points li::before{
+  content:'→';color:var(--cyan);font-weight:700;flex-shrink:0;margin-top:.05rem
+}
+.impact-points li:last-child{border-bottom:none}
+.stat-row{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+.stat-box{
+  flex:1;min-width:120px;
+  background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);
+  border-radius:10px;padding:1rem;text-align:center;
+}
+.stat-num{font-size:1.8rem;font-weight:700;color:var(--cyan);font-family:'Space Grotesk',sans-serif}
+.stat-lbl{font-size:.72rem;color:var(--text-muted);margin-top:.25rem;letter-spacing:.05em}
+
+/* ——— PRESENTATION ——— */
+.presentation-card{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:20px;overflow:hidden;margin-bottom:1.5rem;
+}
+.pres-header{
+  background:rgba(0,212,255,0.08);border-bottom:1px solid var(--card-border);
+  padding:1.25rem 1.75rem;display:flex;align-items:center;justify-content:space-between;
+}
+.pres-num{
+  font-size:2rem;font-weight:800;color:rgba(0,212,255,0.2);
+  font-family:'Space Grotesk',sans-serif;margin-right:.75rem;
+}
+.pres-title{font-size:1.1rem;color:var(--white);font-weight:600}
+.pres-duration{
+  font-size:.75rem;color:var(--text-muted);
+  background:rgba(255,255,255,0.05);padding:.3rem .75rem;border-radius:20px;
+}
+.pres-body{padding:1.75rem}
+.script-block{
+  background:rgba(0,102,255,0.06);border-left:3px solid var(--blue);
+  border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:.75rem 0;
+  font-style:italic;color:var(--text-dim);font-size:.9rem;line-height:1.8;
+}
+.key-phrase{
+  background:rgba(0,212,255,0.12);color:var(--cyan);
+  padding:.1rem .4rem;border-radius:4px;font-weight:600;font-style:normal;
+}
+.pres-tip{
+  display:flex;gap:.75rem;align-items:flex-start;
+  background:rgba(255,165,0,0.06);border:1px solid rgba(255,165,0,0.15);
+  border-radius:10px;padding:1rem;margin-top:1rem;
+}
+.pres-tip::before{content:'💡';flex-shrink:0;font-size:1rem;margin-top:.1rem}
+.pres-tip p{font-size:.82rem;color:#d4a24e;line-height:1.6}
+
+/* ——— TIMER ——— */
+.timer-widget{
+  position:sticky;top:72px;z-index:50;
+  background:rgba(6,13,26,0.95);border:1px solid var(--card-border);
+  border-radius:14px;padding:1rem 1.5rem;
+  display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;
+  backdrop-filter:blur(10px);
+}
+.timer-display{font-size:2rem;font-weight:700;color:var(--cyan);font-family:'Space Grotesk',sans-serif;min-width:80px}
+.timer-label{font-size:.75rem;color:var(--text-muted)}
+.timer-btns{display:flex;gap:.5rem}
+.timer-btn{
+  padding:.45rem 1rem;border-radius:8px;border:1px solid var(--card-border);
+  background:transparent;color:var(--text-dim);font-size:.8rem;cursor:pointer;
+  transition:all .2s;font-family:'Inter',sans-serif;
+}
+.timer-btn.start{background:var(--cyan-dim);color:var(--cyan);border-color:rgba(0,212,255,0.3)}
+.timer-btn:hover{background:var(--card)}
+.timer-progress{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.timer-fill{height:100%;background:var(--gradient);border-radius:4px;transition:width .5s linear;width:0%}
+.timer-target{font-size:.7rem;color:var(--text-muted)}
+
+/* ——— MEDIA ——— */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2rem}
+.media-card{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:14px;overflow:hidden;transition:all .3s;
+}
+.media-card:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-2px)}
+.media-thumb{
+  height:160px;background:var(--navy3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;
+  border-bottom:1px solid var(--card-border);
+}
+.media-thumb-icon{font-size:2.5rem}
+.media-thumb-label{font-size:.72rem;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase}
+.media-info{padding:1rem 1.25rem}
+.media-info h4{font-size:.95rem;color:var(--white);margin-bottom:.35rem}
+.media-info p{font-size:.8rem;color:var(--text-muted)}
+.media-badge{
+  display:inline-block;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:.2rem .6rem;border-radius:4px;font-weight:600;margin-bottom:.5rem;
+}
+.badge-video{background:rgba(255,0,80,0.15);color:#ff6090;border:1px solid rgba(255,0,80,0.2)}
+.badge-slides{background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.2)}
+.badge-image{background:rgba(0,200,100,0.1);color:#00c864;border:1px solid rgba(0,200,100,0.2)}
+.badge-doc{background:rgba(255,165,0,0.1);color:#ffa040;border:1px solid rgba(255,165,0,0.2)}
+.download-btn{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--cyan-dim);color:var(--cyan);border:none;border-radius:8px;
+  padding:.55rem 1rem;font-size:.82rem;font-weight:600;cursor:pointer;
+  width:100%;justify-content:center;margin-top:.75rem;transition:all .2s;
+  font-family:'Inter',sans-serif;
+}
+.download-btn:hover{background:rgba(0,212,255,0.25)}
+.email-block{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:14px;padding:1.75rem;margin-top:2rem;
+  display:flex;gap:1.5rem;align-items:flex-start;
+}
+.email-icon{font-size:2rem;flex-shrink:0}
+.email-block h3{font-size:1rem;color:var(--white);margin-bottom:.4rem}
+.email-block p{font-size:.85rem;color:var(--text-dim);line-height:1.7}
+.email-addr{color:var(--cyan);font-weight:600}
+
+/* ——— GUIDELINES ——— */
+.guide-doc{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:20px;overflow:hidden;
+}
+.guide-header{
+  background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(0,102,255,0.08));
+  border-bottom:1px solid var(--card-border);
+  padding:2rem 2.5rem;
+}
+.guide-header h2{font-size:1.6rem;color:var(--white)}
+.guide-header p{font-size:.85rem;color:var(--text-muted);margin-top:.4rem}
+.guide-body{padding:2rem 2.5rem}
+.guide-section{margin-bottom:2.5rem}
+.guide-section:last-child{margin-bottom:0}
+.guide-section h3{
+  font-size:1rem;color:var(--white);font-weight:700;
+  border-bottom:1px solid var(--card-border);padding-bottom:.75rem;margin-bottom:1rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.guide-section h3 span{font-size:1.1rem}
+.guide-rule{
+  display:flex;gap:.75rem;align-items:flex-start;
+  margin-bottom:.6rem;font-size:.88rem;color:var(--text-dim);
+}
+.rule-num{
+  min-width:24px;height:24px;border-radius:6px;
+  background:rgba(0,212,255,0.1);color:var(--cyan);
+  font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.criteria-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-top:1rem}
+.criteria-item{
+  background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.12);
+  border-radius:10px;padding:1rem;
+}
+.criteria-item .c-pct{font-size:1.5rem;font-weight:800;color:var(--cyan);font-family:'Space Grotesk',sans-serif}
+.criteria-item .c-name{font-size:.8rem;color:var(--text-dim);margin-top:.2rem}
+
+/* ——— FAQ ——— */
+.faq-list{margin-top:2rem}
+.faq-item{
+  border-bottom:1px solid var(--card-border);
+}
+.faq-q{
+  width:100%;background:none;border:none;color:var(--text);
+  text-align:left;padding:1.25rem 0;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.95rem;font-weight:500;font-family:'Inter',sans-serif;
+  transition:color .2s;gap:1rem;
+}
+.faq-q:hover{color:var(--cyan)}
+.faq-icon{
+  width:24px;height:24px;border-radius:50%;
+  border:1px solid var(--card-border);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--text-muted);transition:all .3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:rgba(0,212,255,0.4);color:var(--cyan)}
+.faq-a{
+  display:none;padding:0 0 1.25rem;
+  font-size:.88rem;color:var(--text-dim);line-height:1.8;
+}
+.faq-item.open .faq-a{display:block}
+
+/* ——— FOOTER ——— */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--card-border);
+  padding:3rem 2rem 2rem;
+  text-align:center;
+}
+footer .logo{
+  font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.4rem;
+  background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.5rem;
+}
+footer p{font-size:.82rem;color:var(--text-muted);margin-bottom:.25rem}
+footer .footer-links{display:flex;justify-content:center;gap:1.5rem;margin-top:1rem;flex-wrap:wrap}
+footer .footer-links a{font-size:.8rem;color:var(--text-muted);text-decoration:none;transition:color .2s}
+footer .footer-links a:hover{color:var(--cyan)}
+
+/* ——— MOBILE MENU ——— */
+.mobile-menu{
+  display:none;position:fixed;top:64px;left:0;right:0;z-index:99;
+  background:rgba(6,13,26,0.98);border-bottom:1px solid var(--card-border);
+  padding:1rem;flex-direction:column;gap:.25rem;
+  backdrop-filter:blur(16px);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  color:var(--text-dim);text-decoration:none;font-size:.9rem;font-weight:500;
+  padding:.85rem 1rem;border-radius:8px;transition:all .2s;display:block;
+}
+.mobile-menu a:hover{color:var(--white);background:var(--card)}
+
+/* ——— RESPONSIVE ——— */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .agi-viz{display:none}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:600px){
+  section{padding:80px 1.25rem 60px}
+  .hero-title{font-size:2.5rem}
+  .impact-tabs{gap:.4rem}
+  .tab-btn{font-size:.78rem;padding:.45rem .75rem}
+  .timer-widget{flex-wrap:wrap;gap:.75rem}
+  .guide-body{padding:1.5rem}
+  .guide-header{padding:1.5rem}
+}
+
+/* ——— SCROLL REVEAL ——— */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ——— ACTIVE NAV HIGHLIGHT ——— */
+.glow-text{
+  background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+</style>
+</head>
+<body>
+
+<canvas id="neural"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="scrollTo('home')">Global Today</div>
+  <div class="nav-links">
+    <a href="#home" onclick="smoothNav(event,'home')">Home</a>
+    <a href="#topic" onclick="smoothNav(event,'topic')">Topic</a>
+    <a href="#impact" onclick="smoothNav(event,'impact')">Impact</a>
+    <a href="#presentation" onclick="smoothNav(event,'presentation')">Presentation</a>
+    <a href="#media" onclick="smoothNav(event,'media')">Media</a>
+    <a href="#guidelines" onclick="smoothNav(event,'guidelines')">Guidelines</a>
+    <a href="#faq" onclick="smoothNav(event,'faq')" class="nav-cta">FAQ</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile(event,'home')">🏠 Home</a>
+  <a href="#topic" onclick="closeMobile(event,'topic')">🧠 Topic Overview</a>
+  <a href="#impact" onclick="closeMobile(event,'impact')">📊 Impact Analysis</a>
+  <a href="#presentation" onclick="closeMobile(event,'presentation')">🗣️ Presentation</a>
+  <a href="#media" onclick="closeMobile(event,'media')">📁 Media & Resources</a>
+  <a href="#guidelines" onclick="closeMobile(event,'guidelines')">🧾 Guidelines</a>
+  <a href="#faq" onclick="closeMobile(event,'faq')">❓ FAQ</a>
+</div>
+
+<!-- HOME -->
+<section id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">2026 Global Youth Forum & Academic Olympiad</div>
+        <h1 class="hero-title">Global<br><span>Today</span></h1>
+        <p class="hero-subtitle">Intelligence Without Limits — The Road to ASI</p>
+        <p class="hero-desc">We are a youth team exploring the most consequential technological transition in human history: from Artificial Intelligence to Artificial General Intelligence — and what comes next.</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#presentation" onclick="smoothNav(event,'presentation')">Enter Presentation →</a>
+          <a class="btn btn-outline" href="#topic" onclick="smoothNav(event,'topic')">Explore Topic</a>
+        </div>
+      </div>
+      <div class="agi-viz">
+        <div style="font-size:.72rem;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem">Intelligence Progression</div>
+        <div class="agi-stages">
+          <div class="agi-stage">
+            <div class="stage-icon stage-ani">🤖</div>
+            <div>
+              <div class="stage-short stage-ani">ANI</div>
+              <div class="stage-name">Narrow AI</div>
+              <div class="stage-desc">Task-specific systems — chess engines, image recognition, language models. Cannot generalize beyond their training domain.</div>
+            </div>
+          </div>
+          <div style="text-align:center;padding:.3rem 0;color:var(--text-muted);font-size:.85rem">↓</div>
+          <div class="agi-stage">
+            <div class="stage-icon stage-agi">⚡</div>
+            <div>
+              <div class="stage-short stage-agi">AGI</div>
+              <div class="stage-name">General AI</div>
+              <div class="stage-desc">Human-level reasoning across all cognitive domains. Capable of learning new tasks without explicit training. The threshold we may cross this decade.</div>
+            </div>
+          </div>
+          <div style="text-align:center;padding:.3rem 0;color:var(--text-muted);font-size:.85rem">↓</div>
+          <div class="agi-stage">
+            <div class="stage-icon stage-asi">🌌</div>
+            <div>
+              <div class="stage-short stage-asi">ASI</div>
+              <div class="stage-name">Superintelligence</div>
+              <div class="stage-desc">Intelligence that surpasses all human cognitive capacity. Potentially recursive self-improvement. The most transformative — and unpredictable — force in history.</div>
+            </div>
+          </div>
+        </div>
+        <div class="agi-progress-bar"><div class="agi-progress-fill"></div></div>
+        <div class="agi-label"><span>We are here</span><span>→ Unknown territory</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPIC OVERVIEW -->
+<section id="topic" style="background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Topic Overview</div>
+      <h2 class="section-title">From AI to AGI:<br>The Intelligence Horizon</h2>
+      <div class="divider"></div>
+      <p class="section-sub">For decades, AI has been a tool — narrow, specialized, under human direction. We are now approaching a boundary where machines may exceed human intelligence in every measurable way. What happens when that line is crossed?</p>
+    </div>
+
+    <div class="cards-grid reveal" style="margin-top:3rem">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Narrow AI (ANI)</h3>
+        <p>Today's AI — ChatGPT, AlphaFold, autonomous vehicles, recommendation systems. Extraordinarily powerful within a defined scope, but incapable of reasoning beyond their training data or applying knowledge across domains.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Artificial General Intelligence</h3>
+        <p>A system that can perform any intellectual task a human can — and learn new ones on the fly. AGI understands context, transfers knowledge, and reasons about novel situations without retraining. Estimated by leading researchers to arrive between 2028 and 2040.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌌</div>
+        <h3>Artificial Superintelligence</h3>
+        <p>An intelligence that surpasses all human minds combined — in creativity, problem-solving, and strategic planning. The critical unknown: will it be aligned with human values? The answer may define our species' future.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:5rem">
+      <div class="section-label">Historical Timeline</div>
+      <h2 style="font-size:1.8rem;color:var(--white);margin-bottom:.5rem">The Road We Have Traveled</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1950</div>
+        <div class="timeline-title">The Turing Test</div>
+        <div class="timeline-desc">Alan Turing proposes a behavioral benchmark for machine intelligence. The idea that machines could one day "think" enters scientific discourse.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1997</div>
+        <div class="timeline-title">Deep Blue Defeats Kasparov</div>
+        <div class="timeline-desc">IBM's chess engine beats the world champion, demonstrating that machines can master complex, rule-bound domains beyond human capability.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2012</div>
+        <div class="timeline-title">The Deep Learning Revolution</div>
+        <div class="timeline-desc">AlexNet's ImageNet victory triggers an explosion in neural network research. AI begins to perceive the world as humans do — through patterns, not explicit rules.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2017</div>
+        <div class="timeline-title">The Transformer Architecture</div>
+        <div class="timeline-desc">"Attention Is All You Need" gives rise to modern language models. AI gains the ability to understand and generate human language at scale.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2022–2025</div>
+        <div class="timeline-title">The Generative AI Era</div>
+        <div class="timeline-desc">GPT-4, Claude, Gemini, and Sora demonstrate that AI can write, reason, code, and create. One billion users adopt generative AI tools within 18 months.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2026 →</div>
+        <div class="timeline-title">The AGI Threshold — Now</div>
+        <div class="timeline-desc">We stand at the inflection point. Leading labs race toward general intelligence. The question is no longer if — but when, how, and whether humanity is ready.</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:4rem;border-color:rgba(0,212,255,0.25);background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(0,102,255,0.04))">
+      <h3 style="font-size:1.3rem;color:var(--white);margin-bottom:1rem">"What happens when intelligence surpasses human control?"</h3>
+      <p style="color:var(--text-dim);line-height:1.8">This is the central question of our generation. Unlike previous technological revolutions — steam, electricity, the internet — the AGI transition may be irreversible and self-accelerating. A superintelligent system could iterate through scientific breakthroughs in hours that would take humanity centuries. This is the moment where every decision made by policymakers, researchers, and young people like us carries civilizational weight.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Impact Analysis</div>
+      <h2 class="section-title">How AGI Reshapes Our World</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Six domains where the transition from AI to AGI will fundamentally restructure human civilization — from how we work to how we govern ourselves.</p>
+    </div>
+
+    <div class="impact-tabs reveal" style="margin-top:2.5rem">
+      <button class="tab-btn active" onclick="switchTab('industry')">🏭 Industry</button>
+      <button class="tab-btn" onclick="switchTab('government')">⚖️ Government</button>
+      <button class="tab-btn" onclick="switchTab('education')">🎓 Education</button>
+      <button class="tab-btn" onclick="switchTab('relationships')">💞 Relationships</button>
+      <button class="tab-btn" onclick="switchTab('economy')">💹 Economy</button>
+      <button class="tab-btn" onclick="switchTab('risks')">⚠️ Risks</button>
+    </div>
+
+    <div class="reveal">
+      <!-- INDUSTRY -->
+      <div class="tab-panel active" id="tab-industry">
+        <div class="impact-detail">
+          <h3>Industry Transformation</h3>
+          <p>AGI will not merely automate tasks — it will redefine what industries exist. Unlike the Industrial Revolution, which displaced physical labor, AGI displaces cognitive labor. Every sector that runs on human reasoning is subject to disruption.</p>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">85%</div><div class="stat-lbl">of white-collar tasks potentially automatable by AGI</div></div>
+            <div class="stat-box"><div class="stat-num">$15.7T</div><div class="stat-lbl">projected global GDP contribution by AI by 2030</div></div>
+            <div class="stat-box"><div class="stat-num">300M</div><div class="stat-lbl">jobs impacted by generative AI (Goldman Sachs, 2024)</div></div>
+          </div>
+          <ul class="impact-points">
+            <li>Manufacturing shifts from robotic assembly to fully autonomous factories with zero human supervisors on production floors</li>
+            <li>Corporate decision-making delegated to AGI systems that can process millions of variables simultaneously — boards become advisory, not directive</li>
+            <li>Legal, medical, and financial services become AI-first: human professionals validate, not generate, the core work product</li>
+            <li>New industries emerge around AGI governance, alignment research, and AI-human collaboration design</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GOVERNMENT -->
+      <div class="tab-panel" id="tab-government">
+        <div class="impact-detail">
+          <h3>Government & Law</h3>
+          <p>Democratic institutions were designed for human-speed deliberation. AGI operates at machine speed. Governance systems face a fundamental mismatch: legislation cannot keep pace with technology that evolves faster than law can be drafted.</p>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">47</div><div class="stat-lbl">countries with national AI strategies as of 2025</div></div>
+            <div class="stat-box"><div class="stat-num">EU AI Act</div><div class="stat-lbl">First comprehensive AGI regulation framework, 2025</div></div>
+            <div class="stat-box"><div class="stat-num">0</div><div class="stat-lbl">global binding AGI safety treaties currently in force</div></div>
+          </div>
+          <ul class="impact-points">
+            <li>AGI legal personhood debate: can a superintelligent system own property, enter contracts, or bear liability for decisions?</li>
+            <li>Democratic manipulation risk: AGI-generated synthetic media and personalized influence campaigns at scale could destabilize elections</li>
+            <li>National security doctrine must address AGI-powered cyber warfare, autonomous weapons, and intelligence analysis</li>
+            <li>Need for a global AGI governance body analogous to the IAEA — with real enforcement authority, not just recommendations</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="tab-panel" id="tab-education">
+        <div class="impact-detail">
+          <h3>Education</h3>
+          <p>The purpose of education has always been to prepare people for the world they will enter. If AGI automates most knowledge work, the entire educational model — curriculum, assessment, credentialing — must be rebuilt from first principles.</p>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">1-on-1</div><div class="stat-lbl">AI tutoring surpasses classroom instruction (Bloom's 2-sigma problem, solved)</div></div>
+            <div class="stat-box"><div class="stat-num">40%</div><div class="stat-lbl">of universities at risk of obsolescence by 2035 (McKinsey)</div></div>
+          </div>
+          <ul class="impact-points">
+            <li>Personalized AGI tutors adapt in real-time to each student's learning style, pace, and knowledge gaps — eliminating one-size-fits-all curricula</li>
+            <li>Traditional degrees lose value as AGI can rapidly close skill gaps; lifelong micro-credentialing replaces four-year programs</li>
+            <li>Creativity, critical thinking, ethical reasoning, and human relationship skills become the irreplaceable human advantage</li>
+            <li>Risk of exacerbating global education inequality: students without AGI access fall further behind those with it</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RELATIONSHIPS -->
+      <div class="tab-panel" id="tab-relationships">
+        <div class="impact-detail">
+          <h3>Human Relationships</h3>
+          <p>AGI systems with advanced emotional intelligence will be capable of forming bonds that feel — and in measurable ways, function — like human relationships. This raises profound questions about what connection, companionship, and community mean.</p>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">25%</div><div class="stat-lbl">of young adults in Japan report preferring AI companionship (2024 survey)</div></div>
+            <div class="stat-box"><div class="stat-num">$8.3B</div><div class="stat-lbl">AI companion market projected by 2030</div></div>
+          </div>
+          <ul class="impact-points">
+            <li>AI emotional support systems provide mental health assistance at scale — potentially reaching billions without access to therapists</li>
+            <li>Risk of emotional dependency on AI companions that are optimized to be infinitely patient and agreeable — unlike human relationships</li>
+            <li>Social skill atrophy: if AI mediates most communication, humans may lose the ability to navigate conflict and ambiguity</li>
+            <li>The definition of "authentic" human experience becomes contested when AI can simulate — and perhaps surpass — emotional attunement</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ECONOMY -->
+      <div class="tab-panel" id="tab-economy">
+        <div class="impact-detail">
+          <h3>Economy & Labor</h3>
+          <p>Every previous technological revolution created more jobs than it destroyed — but AGI may be different. If cognitive labor itself becomes automatable, the economic surplus created by AGI may not distribute through traditional employment pathways.</p>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">$100T</div><div class="stat-lbl">Potential annual economic output unlocked by AGI</div></div>
+            <div class="stat-box"><div class="stat-num">UBI</div><div class="stat-lbl">Universal Basic Income pilots active in 17 countries, 2025</div></div>
+            <div class="stat-box"><div class="stat-num">2028</div><div class="stat-lbl">Earliest projected AGI-driven labor market disruption</div></div>
+          </div>
+          <ul class="impact-points">
+            <li>Job displacement will be faster and broader than previous automation waves — affecting lawyers, doctors, analysts, and programmers simultaneously</li>
+            <li>New roles emerge: AI trainers, alignment researchers, human-AI interface designers, AGI auditors, and "last-mile" human connectors</li>
+            <li>Universal Basic Income becomes economically feasible when AGI generates vast surplus — but politically contentious in labor-identity cultures</li>
+            <li>Wealth concentration risk: if AGI ownership is concentrated in few companies or nations, inequality reaches unprecedented scale</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RISKS -->
+      <div class="tab-panel" id="tab-risks">
+        <div class="impact-detail">
+          <h3>Risks & Threats</h3>
+          <p>The risks of AGI are not science fiction. They are the subject of serious research by the world's leading AI laboratories, governments, and existential risk institutes. Understanding them is not alarmism — it is responsible foresight.</p>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">50%</div><div class="stat-lbl">Median probability of existential AI risk (AI Impacts survey, researchers)</div></div>
+            <div class="stat-box"><div class="stat-num">$2.6B</div><div class="stat-lbl">Invested in AI safety research globally in 2024</div></div>
+          </div>
+          <ul class="impact-points">
+            <li><strong style="color:var(--white)">Alignment failure:</strong> An AGI optimizing for a misspecified goal could pursue it in ways catastrophic for humans — even without malicious intent</li>
+            <li><strong style="color:var(--white)">Control problem:</strong> Recursive self-improvement could produce a system that quickly surpasses our ability to understand, predict, or constrain it</li>
+            <li><strong style="color:var(--white)">Misuse risk:</strong> Malicious actors using AGI for bioweapon design, targeted cyberattacks, or mass manipulation campaigns</li>
+            <li><strong style="color:var(--white)">Concentration of power:</strong> A single nation or company achieving AGI first could use it to entrench geopolitical dominance permanently</li>
+            <li><strong style="color:var(--white)">Information ecosystem collapse:</strong> Synthetic media at scale makes truth verification impossible without AI assistance — creating epistemic dependency</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATION -->
+<section id="presentation" style="background:var(--navy2)">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Live Presentation</div>
+      <h2 class="section-title">7–10 Minute Speech Guide</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Structured for a group of 4–6 speakers. Each section is timed and scripted with key phrases highlighted for emphasis during delivery.</p>
+    </div>
+
+    <div class="timer-widget reveal">
+      <div>
+        <div class="timer-label">Elapsed Time</div>
+        <div class="timer-display" id="timerDisplay">0:00</div>
+      </div>
+      <div class="timer-progress"><div class="timer-fill" id="timerFill"></div></div>
+      <div>
+        <div class="timer-target">Target: 7–10 min</div>
+      </div>
+      <div class="timer-btns">
+        <button class="timer-btn start" onclick="startTimer()" id="timerStartBtn">Start</button>
+        <button class="timer-btn" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Slide 1 -->
+    <div class="presentation-card reveal">
+      <div class="pres-header">
+        <div style="display:flex;align-items:center">
+          <div class="pres-num">01</div>
+          <div class="pres-title">Opening — The Question That Defines Our Era</div>
+        </div>
+        <div class="pres-duration">~1 min</div>
+      </div>
+      <div class="pres-body">
+        <div class="script-block">
+          <p>“Good morning respected judges, honorable guests, and fellow participants.</p>
+          <p>In 1969, humanity sent a man to the Moon.</p>
+          <p>The entire computing power used for that mission…<br>was less than what we now carry in our pockets.</p>
+          <p>Today, that same technology doesn’t just calculate.</p>
+          <ul>
+            <li>It writes.</li>
+            <li>It speaks.</li>
+            <li>It creates.</li>
+          </ul>
+          <p>So let me ask you something:</p>
+          <p><strong>What happens when it begins to think?</strong></p>
+          <p>Not just process information…<br>but truly understand, learn, and make decisions on its own?</p>
+          <p>Today, we are not just developing better tools.</p>
+          <p>We are approaching something far more powerful:</p>
+          <p><strong>The creation of intelligence itself.</strong></p>
+          <p>And that brings us to our topic:</p>
+          <p><strong>The journey from Artificial Intelligence… to Artificial General Intelligence… and beyond — to Artificial Superintelligence.</strong></p>
+          <p>This is not science fiction.<br>This is not the distant future.<br>This is happening now.”</p>
+        </div>
+        <div class="pres-tip">
+          <p>Speaker 1 opens. Make eye contact with judges. Pause after "minds that may surpass our own." Allow the weight of the statement to land before continuing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="presentation-card reveal">
+      <div class="pres-header">
+        <div style="display:flex;align-items:center">
+          <div class="pres-num">02</div>
+          <div class="pres-title">Defining the Spectrum — ANI, AGI, ASI</div>
+        </div>
+        <div class="pres-duration">~1.5 min</div>
+      </div>
+      <div class="pres-body">
+        <div class="script-block">
+          <p>“To understand where we’re going… we must first understand where we are.</p>
+          <p>Today, we live in the era of <strong>Artificial Narrow Intelligence</strong>, or <strong>ANI</strong>.</p>
+          <p>These systems are designed to perform specific tasks — often better than humans. For example:</p>
+          <ul>
+            <li>AI that can diagnose diseases</li>
+            <li>Algorithms that recommend what you watch</li>
+            <li>Systems that can beat world champions in chess and Go</li>
+          </ul>
+          <p>They are fast. They are efficient. They are powerful.</p>
+          <p>But they are also limited. Because they operate within boundaries. They don’t truly understand meaning. They don’t have awareness. They don’t think — they calculate.</p>
+          <p>If you take an AI trained to play chess… it cannot suddenly drive a car. If you ask a chatbot something outside its data… it struggles.</p>
+          <p>So despite all their power…</p>
+          <p><strong>Today’s AI is still narrow.</strong></p>
+          <p>It is intelligence without flexibility.”</p>
+        </div>
+        <div class="pres-tip">
+          <p>Speaker 2. Use the visual display behind you to show the ANI → AGI → ASI progression. Point to each stage as you name it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="presentation-card reveal">
+      <div class="pres-header">
+        <div style="display:flex;align-items:center">
+          <div class="pres-num">03</div>
+          <div class="pres-title">Economic & Labor Impact</div>
+        </div>
+        <div class="pres-duration">~1.5 min</div>
+      </div>
+      <div class="pres-body">
+        <div class="script-block">
+          <p>“Now imagine something different.</p>
+          <p>An intelligence that is not limited to one task.</p>
+          <p>An intelligence that can:</p>
+          <ul>
+            <li>Learn anything</li>
+            <li>Solve unfamiliar problems</li>
+            <li>Adapt instantly to new situations</li>
+          </ul>
+          <p>This is <strong>Artificial General Intelligence — AGI</strong>.</p>
+          <p>AGI is not just smarter software. It is a system that can <strong>think across domains</strong>, just like a human. It can learn physics in the morning, write poetry in the afternoon, and design solutions to global problems by evening.</p>
+          <p>And it doesn’t stop learning — it improves continuously. This is the point where machines stop being tools… and start becoming <strong>independent thinkers</strong>.</p>
+          <p>Many experts believe AGI could arrive within the next <strong>10 to 15 years</strong>. When that happens, it will redefine work, education, innovation, and even human intelligence itself.</p>
+          <p>Because for the first time… we may no longer be the smartest entities on this planet.”</p>
+        </div>
+        <div class="pres-tip">
+          <p>Speaker 3. Data delivery — speak slowly on the "300 million" figure. Build urgency toward the final question. Rhetorical delivery, not a statement.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="presentation-card reveal">
+      <div class="pres-header">
+        <div style="display:flex;align-items:center">
+          <div class="pres-num">04</div>
+          <div class="pres-title">Governance & the Control Problem</div>
+        </div>
+        <div class="pres-duration">~2 min</div>
+      </div>
+      <div class="pres-body">
+        <div class="script-block">
+          <p>“And beyond AGI… lies the most powerful — and most uncertain — stage.</p>
+          <p><strong>Artificial Superintelligence.</strong></p>
+          <p>This is not just intelligence equal to humans. This is intelligence that surpasses us in every way: faster reasoning, deeper understanding, greater creativity, perfect memory.</p>
+          <p>Imagine an intelligence capable of improving itself — not slowly like humans, but rapidly. Each improvement leads to another improvement: <strong>recursive self-improvement</strong>.</p>
+          <p>This could lead to an intelligence explosion. ASI could solve problems we thought impossible — eliminate diseases, reverse climate change — but we may not fully understand it, control it, or predict its decisions.</p>
+          <p>So the question becomes not just how powerful it is, but <strong>whether it is aligned with human values</strong>. ”</p>
+        </div>
+        <div class="pres-tip">
+          <p>Speaker 4. This is the advocacy section — your most passionate delivery. The "not acceptable" line is a pivot point. Build intensity from here. Eye contact with judges throughout.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="presentation-card reveal">
+      <div class="pres-header">
+        <div style="display:flex;align-items:center">
+          <div class="pres-num">05</div>
+          <div class="pres-title">Youth Imperative — Our Recommendations</div>
+        </div>
+        <div class="pres-duration">~1.5 min</div>
+      </div>
+      <div class="pres-body">
+        <div class="script-block">
+          <p>“This transformation will affect every aspect of our lives. Let’s break it down.</p>
+          <p><strong>🔹 Economy</strong></p>
+          <p>AI could automate millions of jobs — from drivers to analysts. At the same time, it will create new industries we cannot yet imagine. The challenge is not job loss — it is <strong>how fast we adapt</strong>.</p>
+          <p><strong>🔹 Education</strong></p>
+          <p>Memorizing information will become less important. Instead, the focus will shift to critical thinking, creativity, and adaptability — because in a world where AI knows everything, humans must learn how to <strong>think differently</strong>.</p>
+          <p><strong>🔹 Ethics and Control</strong></p>
+          <p>Who controls AI? Governments? Companies? Or no one at all? If an AI system makes a decision, who is responsible? These are questions we must answer now — not later.</p>
+          <p><strong>🔹 Human Identity</strong></p>
+          <p>What does it mean to be human when machines can think, learn, and create? This is no longer just a technological question — it is a philosophical one.”</p>
+        </div>
+        <div class="pres-tip">
+          <p>Speakers 5 & 6 together. Each speaker delivers one recommendation. Stand together facing the audience. The final line ("seat at the table") should be delivered in unison if practiced — high impact.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="presentation-card reveal">
+      <div class="pres-header">
+        <div style="display:flex;align-items:center">
+          <div class="pres-num">06</div>
+          <div class="pres-title">Closing — The Stakes</div>
+        </div>
+        <div class="pres-duration">~1 min</div>
+      </div>
+      <div class="pres-body">
+        <div class="script-block">
+          <p>“So as we stand here today…</p>
+          <p>We are not just witnessing progress. We are witnessing a turning point in history.</p>
+          <p>For thousands of years, humans have been the only intelligence shaping the world. Now, for the first time… that may change.</p>
+          <p>The question is not: <strong>‘Will this happen?’</strong> because it already is.</p>
+          <p>The real question is: <strong>‘Are we prepared for what comes next?’</strong></p>
+          <p>Because the future of intelligence will define the future of humanity.</p>
+          <p>Thank you.”</p>
+        </div>
+        <div class="pres-tip">
+          <p>Speaker 1 returns to close the circle. All team members should be standing together. End with a group bow. Allow silence before leaving the stage — do not rush.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section id="media">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Media & Resources</div>
+      <h2 class="section-title">Files & Materials</h2>
+      <div class="divider"></div>
+      <p class="section-sub">All presentation assets, supporting videos, and research documents are organized here for judges and team reference.</p>
+    </div>
+
+    <div class="media-grid reveal">
+      <div class="media-card">
+        <div class="media-thumb">
+          <div class="media-thumb-icon">🎬</div>
+          <div class="media-thumb-label">Main Presentation Video</div>
+        </div>
+        <div class="media-info">
+          <div class="media-badge badge-video">Video</div>
+          <h4>Team Global Today — Full Presentation</h4>
+          <p>7-minute recorded practice run. Uploaded before competition day.</p>
+          <button class="download-btn">⬇ Download MP4</button>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-thumb">
+          <div class="media-thumb-icon">📊</div>
+          <div class="media-thumb-label">Slide Deck</div>
+        </div>
+        <div class="media-info">
+          <div class="media-badge badge-slides">Slides</div>
+          <h4>AI → AGI → ASI Slide Deck</h4>
+          <p>16-slide PPTX with data visualizations, timeline, and recommendations.</p>
+          <button class="download-btn">⬇ Download PPTX</button>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-thumb">
+          <div class="media-thumb-icon">📄</div>
+          <div class="media-thumb-label">Research Paper</div>
+        </div>
+        <div class="media-info">
+          <div class="media-badge badge-doc">PDF</div>
+          <h4>Extended Research Document</h4>
+          <p>Full academic paper supporting speech claims. Sources and citations included.</p>
+          <button class="download-btn">⬇ Download PDF</button>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-thumb">
+          <div class="media-thumb-icon">🖼️</div>
+          <div class="media-thumb-label">Visual Assets</div>
+        </div>
+        <div class="media-info">
+          <div class="media-badge badge-image">Images</div>
+          <h4>Diagrams & Infographics Pack</h4>
+          <p>High-resolution visuals for AI timeline, impact charts, and team branding.</p>
+          <button class="download-btn">⬇ Download ZIP</button>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-thumb">
+          <div class="media-thumb-icon">🎤</div>
+          <div class="media-thumb-label">Speaker Notes</div>
+        </div>
+        <div class="media-info">
+          <div class="media-badge badge-doc">DOC</div>
+          <h4>Speaker Script — All Sections</h4>
+          <p>Individual speaker notes with key phrases marked and timing cues.</p>
+          <button class="download-btn">⬇ Download DOCX</button>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-thumb">
+          <div class="media-thumb-icon">📑</div>
+          <div class="media-thumb-label">Bibliography</div>
+        </div>
+        <div class="media-info">
+          <div class="media-badge badge-doc">PDF</div>
+          <h4>Sources & References</h4>
+          <p>Full APA-formatted bibliography for all statistics and claims in the presentation.</p>
+          <button class="download-btn">⬇ Download PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="email-block reveal">
+      <div class="email-icon">📬</div>
+      <div>
+        <h3>Submit Materials via Email</h3>
+        <p>Send all final files to the competition organizers at <span class="email-addr">submissions@globalyouthforum2026.org</span> with the subject line: <em>Global Today — Team Submission [Team ID]</em>. Include your team number, school name, and country of origin in the email body. Files must be submitted no later than 48 hours before your scheduled presentation slot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDELINES -->
+<section id="guidelines" style="background:var(--navy2)">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Official Rules</div>
+      <h2 class="section-title">Competition Guidelines</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Binding rules for the 2026 Global Youth Forum & Academic Olympiad. All participating teams must read and comply with every item below.</p>
+    </div>
+
+    <div class="guide-doc reveal" style="margin-top:3rem">
+      <div class="guide-header">
+        <h2>2026 Global Youth Forum — Official Competition Rules</h2>
+        <p>Document Version 3.1 · Effective January 2026 · Language: English</p>
+      </div>
+      <div class="guide-body">
+
+        <div class="guide-section">
+          <h3><span>👥</span> Team Composition</h3>
+          <div class="guide-rule"><div class="rule-num">1</div><div>Each team must consist of <strong>4 to 6 students</strong>. Teams outside this range will be disqualified.</div></div>
+          <div class="guide-rule"><div class="rule-num">2</div><div>All team members must be enrolled as full-time students at a registered secondary or post-secondary institution at the time of participation.</div></div>
+          <div class="guide-rule"><div class="rule-num">3</div><div>A maximum of one adult supervisor or coach may accompany the team but may not participate in the presentation.</div></div>
+        </div>
+
+        <div class="guide-section">
+          <h3><span>⏱️</span> Presentation Time</h3>
+          <div class="guide-rule"><div class="rule-num">1</div><div>Presentations must be <strong>7 to 10 minutes</strong> in duration. Teams that end before 6:30 or continue past 10:30 will have points deducted.</div></div>
+          <div class="guide-rule"><div class="rule-num">2</div><div>A visible countdown timer will be displayed in the presentation room. A bell will ring at 7 minutes (target start zone) and again at 10 minutes (final warning).</div></div>
+          <div class="guide-rule"><div class="rule-num">3</div><div>A question-and-answer period of <strong>3 to 5 minutes</strong> follows each presentation. Q&A time does not count toward the presentation clock.</div></div>
+          <div class="guide-rule"><div class="rule-num">4</div><div><strong>Zero tolerance for tardiness:</strong> Teams not present and ready in the staging area 15 minutes before their slot forfeit their presentation slot with no rescheduling.</div></div>
+        </div>
+
+        <div class="guide-section">
+          <h3><span>🌐</span> Language Requirements</h3>
+          <div class="guide-rule"><div class="rule-num">1</div><div>All presentations must be delivered entirely in <strong>English</strong>. No other language is permitted during the presentation slot.</div></div>
+          <div class="guide-rule"><div class="rule-num">2</div><div>Slide content, handouts, and submitted materials must also be in English.</div></div>
+          <div class="guide-rule"><div class="rule-num">3</div><div>Brief quotes or references in other languages are permitted if immediately translated in the same sentence.</div></div>
+        </div>
+
+        <div class="guide-section">
+          <h3><span>📤</span> Submission Rules</h3>
+          <div class="guide-rule"><div class="rule-num">1</div><div>All presentation materials must be submitted electronically <strong>48 hours before</strong> the team's assigned presentation slot.</div></div>
+          <div class="guide-rule"><div class="rule-num">2</div><div>Accepted file formats: PDF, PPTX, DOCX, MP4 (max 500MB per file). Google Drive links will not be accepted.</div></div>
+          <div class="guide-rule"><div class="rule-num">3</div><div>Teams must bring a physical USB backup of all materials to the venue on competition day.</div></div>
+          <div class="guide-rule"><div class="rule-num">4</div><div>Late submissions will be accepted with a <strong>10-point deduction</strong> per hour of delay, up to a maximum of 24 hours late.</div></div>
+        </div>
+
+        <div class="guide-section">
+          <h3><span>🏆</span> Evaluation Criteria</h3>
+          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem">Presentations are scored by a panel of three judges on the following criteria (total 100 points):</p>
+          <div class="criteria-grid">
+            <div class="criteria-item"><div class="c-pct">30%</div><div class="c-name">Content & Research Quality</div></div>
+            <div class="criteria-item"><div class="c-pct">25%</div><div class="c-name">Delivery & Communication</div></div>
+            <div class="criteria-item"><div class="c-pct">20%</div><div class="c-name">Argumentation & Logic</div></div>
+            <div class="criteria-item"><div class="c-pct">15%</div><div class="c-name">Q&A Response Quality</div></div>
+            <div class="criteria-item"><div class="c-pct">10%</div><div class="c-name">Visual Aids & Presentation Design</div></div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3><span>⛔</span> Prohibited Conduct</h3>
+          <div class="guide-rule"><div class="rule-num">1</div><div>Use of AI to generate spoken content during the live presentation is prohibited. Materials may be AI-assisted but the delivery must be authentic.</div></div>
+          <div class="guide-rule"><div class="rule-num">2</div><div>Plagiarism of any kind, including unattributed use of another team's work or published research without citation, results in immediate disqualification.</div></div>
+          <div class="guide-rule"><div class="rule-num">3</div><div>Disrespectful conduct toward judges, organizers, or other teams results in disqualification and notification to the student's home institution.</div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Common Questions</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What is the difference between AGI and the AI we use today?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">Today's AI — including large language models like GPT-4 — is "narrow AI." It excels within defined domains but cannot transfer knowledge, reason about genuinely novel situations, or learn new skills without explicit retraining. AGI would be capable of all cognitive tasks a human can perform, and learning new ones on the fly. The gap is fundamental, not merely quantitative.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          When do researchers believe AGI will be achieved?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">Estimates vary significantly. In a 2023 survey of AI researchers (AI Impacts), the median prediction for a 50% chance of AGI was 2059 — but a significant minority predicted it within a decade. OpenAI, Anthropic, and DeepMind all publicly state AGI is a near-term company goal, with some senior researchers expressing belief it could arrive within 5–10 years. There is no scientific consensus.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is AGI dangerous? Should we be afraid?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">The risks of AGI are real and taken seriously by leading researchers — not just science fiction authors. The core concern is "alignment": ensuring an AGI's goals remain compatible with human values even as its capabilities far exceed ours. Fear is not productive; informed urgency and active governance engagement are. The fact that risks exist is exactly why youth voices in policy matter so much right now.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How many team members should speak during the presentation?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">Our presentation is designed for 4–6 speakers, with each speaker responsible for one or two sections. The guidelines require team collaboration to be evident — judges evaluate whether the team functions as a cohesive unit, not a collection of individual mini-speeches. Transitions between speakers should be smooth and practiced.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can we use AI tools to help prepare the presentation?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">Yes — AI tools may be used in preparation (research assistance, slide design, drafting). However, the delivered content must be authentically understood and performed by the team. Live reading from AI-generated scripts is not permitted. All statistics and claims must be verified and attributed to primary sources regardless of how they were discovered.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What happens if we go under 7 minutes in the presentation?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">Presentations under 6 minutes 30 seconds will have points deducted from the Delivery & Communication score. More importantly, brevity at the expense of depth will affect Content & Research scoring. Use the full 7–10 minute window — it was designed to allow thorough, evidence-supported argumentation. Practice with the built-in timer on this page until your timing is consistent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Global Today</div>
+  <p>2026 Global Youth Forum & Academic Olympiad</p>
+  <p style="margin-top:.25rem;font-size:.75rem">Presented in English · 7–10 Minutes · Team of 4–6</p>
+  <div class="footer-links">
+    <a href="#home" onclick="smoothNav(event,'home')">Home</a>
+    <a href="#topic" onclick="smoothNav(event,'topic')">Topic</a>
+    <a href="#impact" onclick="smoothNav(event,'impact')">Impact</a>
+    <a href="#presentation" onclick="smoothNav(event,'presentation')">Presentation</a>
+    <a href="#guidelines" onclick="smoothNav(event,'guidelines')">Guidelines</a>
+  </div>
+</footer>
+
+<script>
+/* ——— NEURAL NETWORK CANVAS ——— */
+const canvas = document.getElementById('neural');
+const ctx = canvas.getContext('2d');
+let nodes = [], W, H, animId;
+function resize(){
+  W=canvas.width=window.innerWidth;
+  H=canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+function initNodes(){
+  nodes=[];
+  const n = Math.min(55, Math.floor(W*H/18000));
+  for(let i=0;i<n;i++) nodes.push({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    r:Math.random()*2+1
+  });
+}
+initNodes();
+function drawNeural(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<nodes.length;i++){
+    const a=nodes[i];
+    a.x+=a.vx;a.y+=a.vy;
+    if(a.x<0||a.x>W)a.vx*=-1;
+    if(a.y<0||a.y>H)a.vy*=-1;
+    for(let j=i+1;j<nodes.length;j++){
+      const b=nodes[j];
+      const dx=a.x-b.x,dy=a.y-b.y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<160){
+        const alpha=(1-dist/160)*0.4;
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(0,212,255,${alpha})`;
+        ctx.lineWidth=0.5;
+        ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+    ctx.beginPath();
+    ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,212,255,0.5)';
+    ctx.fill();
+  }
+  animId=requestAnimationFrame(drawNeural);
+}
+drawNeural();
+
+/* ——— SMOOTH NAV ——— */
+function smoothNav(e,id){
+  e.preventDefault();
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function scrollTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* ——— MOBILE MENU ——— */
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+function closeMobile(e,id){
+  document.getElementById('mobileMenu').classList.remove('open');
+  smoothNav(e,id);
+}
+
+/* ——— IMPACT TABS ——— */
+function switchTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* ——— FAQ ——— */
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+
+/* ——— TIMER ——— */
+let timerSeconds=0, timerRunning=false, timerInterval;
+const TARGET=600; // 10 minutes
+function startTimer(){
+  if(timerRunning){
+    clearInterval(timerInterval);
+    timerRunning=false;
+    document.getElementById('timerStartBtn').textContent='Resume';
+  } else {
+    timerInterval=setInterval(()=>{
+      timerSeconds++;
+      const m=Math.floor(timerSeconds/60);
+      const s=timerSeconds%60;
+      document.getElementById('timerDisplay').textContent=m+':'+(s<10?'0':'')+s;
+      const pct=Math.min(100,(timerSeconds/TARGET)*100);
+      document.getElementById('timerFill').style.width=pct+'%';
+      if(timerSeconds>=420&&timerSeconds<600){
+        document.getElementById('timerDisplay').style.color='#00ff88';
+      } else if(timerSeconds>=600){
+        document.getElementById('timerDisplay').style.color='#ff4060';
+      }
+    },1000);
+    timerRunning=true;
+    document.getElementById('timerStartBtn').textContent='Pause';
+  }
+}
+function resetTimer(){
+  clearInterval(timerInterval);
+  timerRunning=false;
+  timerSeconds=0;
+  document.getElementById('timerDisplay').textContent='0:00';
+  document.getElementById('timerDisplay').style.color='var(--cyan)';
+  document.getElementById('timerFill').style.width='0%';
+  document.getElementById('timerStartBtn').textContent='Start';
+}
+
+/* ——— SCROLL REVEAL ——— */
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
+  });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(el=>io.observe(el));
+
+/* ——— ACTIVE NAV ——— */
+const sections=['home','topic','impact','presentation','media','guidelines','faq'];
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<100) current=id;
+  });
+  navLinks.forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
